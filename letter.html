@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tara — Open When Ready</title>
+<link rel="stylesheet" href="herstyle.css">
+</head>
+<body>
+
+  <div class="sky">
+    <div class="aurora-blob blob-a"></div>
+    <div class="aurora-blob blob-b"></div>
+    <div class="aurora-blob blob-c"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <a class="back-link" href="index.html">&larr; back</a>
+
+  <main class="stage">
+    <p class="eyebrow">open when you're ready</p>
+
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+        <div class="envelope-paper"></div>
+        <div class="envelope-body"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">T</div>
+      </div>
+    </div>
+
+    <p class="hint">tap the envelope</p>
+  </main>
+
+  <div class="letter-overlay" id="letterOverlay" aria-hidden="true">
+    <div class="letter-paper" role="dialog" aria-label="Letter to Tara">
+      <button class="close-letter" id="closeLetter" aria-label="Close letter">&times;</button>
+      <p class="letter-greeting">Dear Tara,</p>
+      <p class="letter-body">SS3 is finaally here, it's the begning of the end &mdash; ik you might feel anxious but don't be, cuz I've assured you that evrything will be okay. Well sometimes it's okay to be anxious but don't get overwhelmed okay? And always remember that I'm here for you through all your though times I will be here no matter what, I'll always make time for you and look forward to when next we talk.
+
+Make sure you take care of yourself. If not, I'll be really worried. I'll eat and take care of myself, I'll try not to overthink much &mdash; idk how well I can handle that, but I'll try. I'll also miss you whenever your not around too.
+
+Exams will come and go, and in the end ik you'll do really well. I'll guide you through to make sure you don't have to go through it alone. Let's always be open to each other okay &mdash;I'll always be proud of you no matter what. Sorry I lied about going to sleep, I wen't to work on this, I've been working on it since last week tuesday I'm happy I was able to get it done for you.</p>
+      <p class="letter-sign">Mucho amor, coraz&oacute;n m&iacute;o.<br>From your jordi ❤️ </p>
+    </div>
+  </div>
+
+  <script>
+    // Starfield
+    const starField = document.getElementById('stars');
+    const STAR_COUNT = 110;
+    for (let i = 0; i < STAR_COUNT; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = (Math.random() * 1.8 + 0.6).toFixed(2);
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = (Math.random() * 100) + '%';
+      star.style.left = (Math.random() * 100) + '%';
+      star.style.animationDelay = (Math.random() * 3.5).toFixed(2) + 's';
+      star.style.animationDuration = (2.5 + Math.random() * 3).toFixed(2) + 's';
+      starField.appendChild(star);
+    }
+
+    // Envelope interaction
+    const envelope = document.getElementById('envelope');
+    const overlay = document.getElementById('letterOverlay');
+    const closeBtn = document.getElementById('closeLetter');
+    const hint = document.querySelector('.hint');
+
+    function openEnvelope(){
+      if (envelope.classList.contains('open')) return;
+      envelope.classList.add('open');
+      hint.style.opacity = '0';
+      setTimeout(() => {
+        overlay.classList.add('visible');
+        overlay.setAttribute('aria-hidden', 'false');
+      }, 650);
+    }
+
+    function closeLetter(){
+      overlay.classList.remove('visible');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    envelope.addEventListener('click', openEnvelope);
+    envelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    closeBtn.addEventListener('click', closeLetter);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeLetter();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLetter();
+    });
+  </script>
+</body>
+</html>
